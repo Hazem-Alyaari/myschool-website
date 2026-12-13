@@ -178,6 +178,8 @@
     "eyebrow": "App",
     "title": "Download the Binaa School app",
     "description": "Install the Android app directly from this website. It is an APK file, not a Google Play listing.",
+    "descriptionDesktop": "Install the Binaa School desktop app directly from this website. The installer is for Windows.",
+    "descriptionWithDesktop": "Install Binaa School directly from this website: an Android APK for phones, and a Windows desktop installer.",
     "platforms": {
       "android": {
         "cta": "Download for Android",
@@ -186,12 +188,22 @@
       "mac": {
         "cta": "Download for Mac",
         "hint": "Desktop app for macOS"
+      },
+      "windows": {
+        "cta": "Download for Windows",
+        "hint": "Desktop app. After download, open the installer and follow the steps."
       }
     },
     "phonePrompt": {
       "ariaLabel": "Download the Binaa School app",
       "cta": "Download & install the app",
       "hint": "After download, open the file and tap Install. Your phone may ask to allow installs from the browser.",
+      "dismiss": "Dismiss"
+    },
+    "desktopPrompt": {
+      "ariaLabel": "Download the desktop app",
+      "cta": "Download the desktop app",
+      "hint": "Windows installer. After download, open it and follow the setup steps.",
       "dismiss": "Dismiss"
     }
   },

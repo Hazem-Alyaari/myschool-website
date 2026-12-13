@@ -60,7 +60,6 @@ export function AndroidDownloadBar({ href, fileName }: AndroidDownloadBarProps) 
 
   useEffect(() => {
     if (!visible) {
-      document.body.style.removeProperty("padding-bottom");
       return;
     }
 

@@ -15,6 +15,7 @@ const platformIcons: Record<
 > = {
   android: Smartphone,
   mac: Monitor,
+  windows: Monitor,
 };
 
 export async function MobileSection() {
@@ -24,6 +25,13 @@ export async function MobileSection() {
   }
 
   const t = await getTranslations("DownloadApp");
+  const hasAndroid = downloads.some((item) => item.id === "android");
+  const hasWindows = downloads.some((item) => item.id === "windows");
+  const descriptionKey = hasAndroid && hasWindows
+    ? "descriptionWithDesktop"
+    : hasWindows
+      ? "descriptionDesktop"
+      : "description";
 
   return (
     <section
@@ -38,7 +46,7 @@ export async function MobileSection() {
             align="center"
             eyebrow={t("eyebrow")}
             title={t("title")}
-            description={t("description")}
+            description={t(descriptionKey)}
           />
         </Reveal>
 

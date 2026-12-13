@@ -26,6 +26,11 @@
 
 # Synced from /downloads by scripts/sync-app-downloads.mjs (source of truth stays in /downloads)
 /public/app/
+/public/downloads/
+
+# Windows installer is published via GitHub Releases (too large for git)
+/downloads/windows/*.exe
+/downloads/windows/*.msi
 
 # debug
 npm-debug.log*
