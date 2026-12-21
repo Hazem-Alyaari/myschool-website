@@ -44,8 +44,7 @@ export function ArticleCard({
           <Image
             src={resolveArticleImageSrc(article.image, locale)}
             alt={article.image.alt}
-            width={resolveArticleImageDimensions(article.image).width}
-            height={resolveArticleImageDimensions(article.image).height}
+            {...resolveArticleImageDimensions(article.image, locale)}
             className="size-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
             sizes={
               featured

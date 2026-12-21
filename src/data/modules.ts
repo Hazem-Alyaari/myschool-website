@@ -13,7 +13,7 @@ export const modules = [
     shortKey: "studentsFamily.short",
     descriptionKey: "studentsFamily.description",
     icon: "graduation-cap",
-    href: routes.features,
+    href: `${routes.features}#students-admissions`,
   },
   {
     id: "academics",
@@ -21,7 +21,23 @@ export const modules = [
     shortKey: "academics.short",
     descriptionKey: "academics.description",
     icon: "book-open",
-    href: routes.features,
+    href: `${routes.features}#academics`,
+  },
+  {
+    id: "teacher-tools",
+    nameKey: "teacherTools.title",
+    shortKey: "teacherTools.short",
+    descriptionKey: "teacherTools.description",
+    icon: "pen-line",
+    href: `${routes.features}#teacher-tools`,
+  },
+  {
+    id: "level-groups",
+    nameKey: "levelGroups.title",
+    shortKey: "levelGroups.short",
+    descriptionKey: "levelGroups.description",
+    icon: "users",
+    href: `${routes.features}#level-groups`,
   },
   {
     id: "assessment",
@@ -37,7 +53,7 @@ export const modules = [
     shortKey: "finance.short",
     descriptionKey: "finance.description",
     icon: "wallet",
-    href: routes.features,
+    href: `${routes.features}#finance-accounting`,
   },
   {
     id: "hr-supervision",
@@ -45,7 +61,7 @@ export const modules = [
     shortKey: "hrSupervision.short",
     descriptionKey: "hrSupervision.description",
     icon: "briefcase",
-    href: routes.features,
+    href: `${routes.features}#human-resources`,
   },
   {
     id: "operations",
@@ -53,7 +69,7 @@ export const modules = [
     shortKey: "operations.short",
     descriptionKey: "operations.description",
     icon: "messages",
-    href: routes.features,
+    href: `${routes.features}#communication-operations`,
   },
   {
     id: "school-services",

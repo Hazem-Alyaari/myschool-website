@@ -1,5 +1,3 @@
-"use client";
-
 import { JumpNav } from "@/components/ui/jump-nav";
 import { featureGroups } from "@/data/features";
 
@@ -12,7 +10,7 @@ type FeaturesJumpNavProps = {
 export function FeaturesJumpNav({ labels, ariaLabel }: FeaturesJumpNavProps) {
   return (
     <JumpNav
-      items={featureGroups}
+      items={featureGroups.map(({ id, anchor }) => ({ id, anchor }))}
       labels={labels}
       ariaLabel={ariaLabel}
     />

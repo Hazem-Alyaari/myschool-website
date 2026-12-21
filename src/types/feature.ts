@@ -1,3 +1,5 @@
+import type { ProductScreenshotKey } from "@/lib/product-media";
+
 export type FeatureIconId =
   | "graduation-cap"
   | "book-open"
@@ -33,23 +35,7 @@ export type FeatureIconId =
   | "route"
   | "map-pin";
 
-export type FeatureScreenshotKey =
-  | "dashboard"
-  | "students"
-  | "academics"
-  | "attendance"
-  | "grades"
-  | "seatNumbers"
-  | "finance"
-  | "hr"
-  | "supervision"
-  | "operations"
-  | "permissions"
-  | "studentPortal"
-  | "guardianPortal"
-  | "voice"
-  | "transportation"
-  | "library";
+export type FeatureScreenshotKey = ProductScreenshotKey;
 
 export type FeatureCapability = {
   id: string;
@@ -66,8 +52,8 @@ export type FeatureGroup = {
   shortKey: string;
   descriptionKey: string;
   icon: FeatureIconId;
-  screenshotKey: FeatureScreenshotKey;
-  screenshotAltKey: string;
+  screenshotKey?: FeatureScreenshotKey;
+  screenshotAltKey?: string;
   /** Optional second product shot shown under the primary visual. */
   secondaryScreenshotKey?: FeatureScreenshotKey;
   secondaryScreenshotAltKey?: string;

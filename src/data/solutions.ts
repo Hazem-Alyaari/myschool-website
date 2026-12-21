@@ -18,6 +18,8 @@ export const solutionAudiences = [
     screenshotAltKey: "audiences.management.screenshotAlt",
     relatedFeatureAnchors: [
       "portals-admin",
+      "academics",
+      "level-groups",
       "students-admissions",
       "finance-accounting",
       "human-resources",
@@ -61,7 +63,7 @@ export const solutionAudiences = [
     icon: "graduation-cap",
     screenshotKey: "grades",
     screenshotAltKey: "audiences.teachers.screenshotAlt",
-    relatedFeatureAnchors: ["academics", "attendance-assessment"],
+    relatedFeatureAnchors: ["teacher-tools", "level-groups", "academics", "attendance-assessment"],
     highlights: [
       {
         id: "classroom",
@@ -99,7 +101,7 @@ export const solutionAudiences = [
     icon: "clipboard-list",
     screenshotKey: "supervision",
     screenshotAltKey: "audiences.supervision.screenshotAlt",
-    relatedFeatureAnchors: ["educational-supervision"],
+    relatedFeatureAnchors: ["educational-supervision", "teacher-tools", "level-groups"],
     highlights: [
       {
         id: "evaluations",
@@ -214,7 +216,7 @@ export const solutionAudiences = [
     icon: "book-user",
     screenshotKey: "studentPortal",
     screenshotAltKey: "audiences.students.screenshotAlt",
-    relatedFeatureAnchors: ["students-admissions", "attendance-assessment"],
+    relatedFeatureAnchors: ["students-admissions", "attendance-assessment", "level-groups"],
     highlights: [
       {
         id: "schedule",
@@ -252,7 +254,7 @@ export const solutionAudiences = [
     icon: "heart-handshake",
     screenshotKey: "guardianPortal",
     screenshotAltKey: "audiences.guardians.screenshotAlt",
-    relatedFeatureAnchors: ["students-admissions", "communication-operations"],
+    relatedFeatureAnchors: ["students-admissions", "teacher-tools", "communication-operations"],
     highlights: [
       {
         id: "follow-up",

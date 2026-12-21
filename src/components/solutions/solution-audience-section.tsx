@@ -1,3 +1,4 @@
+import { featureLabels } from "@/data/features";
 import { createElement } from "react";
 import { getTranslations } from "next-intl/server";
 import { ArrowUpLeft, ArrowUpRight } from "lucide-react";
@@ -94,7 +95,7 @@ export async function SolutionAudienceSection({
                 {t("relatedFeatures")}
               </span>
               {audience.relatedFeatureAnchors.map((anchor) => {
-                const group = featureShortLabel(anchor);
+                const group = featureLabels.get(anchor)!;
                 return (
                   <Link
                     key={anchor}
@@ -120,19 +121,4 @@ export async function SolutionAudienceSection({
       </div>
     </section>
   );
-}
-
-/** Map Features anchors to Features.groups.*.short translation keys. */
-function featureShortLabel(anchor: string): string {
-  const map: Record<string, string> = {
-    "students-admissions": "groups.studentsAdmissions.short",
-    academics: "groups.academics.short",
-    "attendance-assessment": "groups.attendanceAssessment.short",
-    "finance-accounting": "groups.financeAccounting.short",
-    "human-resources": "groups.humanResources.short",
-    "educational-supervision": "groups.educationalSupervision.short",
-    "communication-operations": "groups.communicationOperations.short",
-    "portals-admin": "groups.portalsAdmin.short",
-  };
-  return map[anchor] ?? anchor;
 }

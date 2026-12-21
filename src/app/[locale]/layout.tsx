@@ -34,6 +34,16 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
 
   const messages = await getMessages();
+  // Feature and solution copy is rendered on the server. Only the lightbox needs labels.
+  const clientMessages = {
+    ...messages,
+    Modules: undefined,
+    Solutions: undefined,
+    Features: {
+      viewLarger: messages.Features.viewLarger,
+      closePreview: messages.Features.closePreview,
+    },
+  };
   const tCommon = await getTranslations("Common");
   const direction = getLocaleDirection(locale);
   const fontVariable =
@@ -53,7 +63,7 @@ export default async function LocaleLayout({
         className="flex min-h-full flex-col bg-background text-foreground"
         style={{ fontFamily: `var(${fontVariable})` }}
       >
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider messages={clientMessages}>
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-[100] focus:rounded-[var(--radius)] focus:bg-primary focus:px-3 focus:py-2 focus:text-sm focus:text-primary-foreground"

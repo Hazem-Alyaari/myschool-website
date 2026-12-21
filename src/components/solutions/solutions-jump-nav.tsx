@@ -1,5 +1,3 @@
-"use client";
-
 import { JumpNav } from "@/components/ui/jump-nav";
 import { solutionAudiences } from "@/data/solutions";
 
@@ -13,6 +11,10 @@ export function SolutionsJumpNav({
   ariaLabel,
 }: SolutionsJumpNavProps) {
   return (
-    <JumpNav items={solutionAudiences} labels={labels} ariaLabel={ariaLabel} />
+    <JumpNav
+      items={solutionAudiences.map(({ id, anchor }) => ({ id, anchor }))}
+      labels={labels}
+      ariaLabel={ariaLabel}
+    />
   );
 }

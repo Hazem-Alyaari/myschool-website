@@ -1,3 +1,4 @@
+import type { FeatureAnchor } from "@/data/features";
 import type { AppRoute } from "@/config/navigation";
 
 export const FAQ_CATEGORIES = [
@@ -14,7 +15,7 @@ export type FaqCategoryId = (typeof FAQ_CATEGORIES)[number];
 export type FaqRelatedLink =
   | {
       type: "route";
-      href: AppRoute;
+      href: AppRoute | `/features#${FeatureAnchor}`;
       labelKey: string;
     }
   | {

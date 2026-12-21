@@ -43,7 +43,9 @@ export function DesktopDownloadBar({ href, fileName }: DesktopDownloadBarProps) 
       // sessionStorage may be unavailable
     }
 
-    setVisible(isWindowsDesktop());
+    if (!isWindowsDesktop()) return;
+    const frame = requestAnimationFrame(() => setVisible(true));
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   useEffect(() => {

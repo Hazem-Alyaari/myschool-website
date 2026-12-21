@@ -1,7 +1,13 @@
 import type {
+  FeatureCapability,
   FeatureConnectionStep,
   FeatureGroup,
 } from "@/types/feature";
+
+function capability(group: string, id: string, icon: FeatureCapability["icon"]): FeatureCapability {
+  const key = `groups.${group}.capabilities.${id}`;
+  return { id, icon, titleKey: `${key}.title`, descriptionKey: `${key}.description` };
+}
 
 /**
  * Verified Binaa School feature groups for the marketing Features page.
@@ -56,14 +62,26 @@ export const featureGroups = [
     ],
   },
   {
+    id: "teacher-tools",
+    anchor: "teacher-tools",
+    titleKey: "groups.teacherTools.title",
+    shortKey: "groups.teacherTools.short",
+    descriptionKey: "groups.teacherTools.description",
+    icon: "pen-line",
+    capabilities: [
+      capability("teacherTools", "lesson-planning", "book-open"),
+      capability("teacherTools", "student-diary", "book-user"),
+      capability("teacherTools", "diary-reviews", "clipboard-check"),
+      capability("teacherTools", "offline", "clipboard-list"),
+    ],
+  },
+  {
     id: "academics",
     anchor: "academics",
     titleKey: "groups.academics.title",
     shortKey: "groups.academics.short",
     descriptionKey: "groups.academics.description",
     icon: "school",
-    screenshotKey: "academics",
-    screenshotAltKey: "groups.academics.screenshotAlt",
     capabilities: [
       {
         id: "structure",
@@ -102,6 +120,22 @@ export const featureGroups = [
           "groups.academics.capabilities.teacherWorkspace.description",
         icon: "user-cog",
       },
+      capability("academics", "curriculum-progress", "chart-column"),
+      capability("academics", "term-transition", "calendar-days"),
+    ],
+  },
+  {
+    id: "level-groups",
+    anchor: "level-groups",
+    titleKey: "groups.levelGroups.title",
+    shortKey: "groups.levelGroups.short",
+    descriptionKey: "groups.levelGroups.description",
+    icon: "users",
+    capabilities: [
+      capability("levelGroups", "placement", "clipboard-check"),
+      capability("levelGroups", "membership", "users"),
+      capability("levelGroups", "group-schedule", "calendar-days"),
+      capability("levelGroups", "group-lessons", "book-open"),
     ],
   },
   {
@@ -190,6 +224,10 @@ export const featureGroups = [
           "groups.attendanceAssessment.capabilities.analytics.description",
         icon: "chart-column",
       },
+      capability("attendanceAssessment", "second-round", "file-text"),
+      capability("attendanceAssessment", "transcripts", "file-badge"),
+      capability("attendanceAssessment", "grade-policies", "calculator"),
+      capability("attendanceAssessment", "attendance-reports", "chart-column"),
     ],
   },
   {
@@ -237,6 +275,9 @@ export const featureGroups = [
           "groups.financeAccounting.capabilities.payroll.description",
         icon: "calculator",
       },
+      capability("financeAccounting", "payment-requests", "receipt"),
+      capability("financeAccounting", "suppliers", "briefcase"),
+      capability("financeAccounting", "adjustments", "wallet"),
     ],
   },
   {
@@ -283,6 +324,7 @@ export const featureGroups = [
           "groups.humanResources.capabilities.selfService.description",
         icon: "user-cog",
       },
+      capability("humanResources", "staff-requests", "file-text"),
     ],
   },
   {
@@ -324,6 +366,8 @@ export const featureGroups = [
           "groups.educationalSupervision.capabilities.teacherView.description",
         icon: "eye",
       },
+      capability("educationalSupervision", "plan-review", "book-open"),
+      capability("educationalSupervision", "evaluation-templates", "clipboard-list"),
     ],
   },
   {
@@ -375,6 +419,9 @@ export const featureGroups = [
           "groups.communicationOperations.capabilities.activities.description",
         icon: "calendar-days",
       },
+      capability("communicationOperations", "announcements", "bell"),
+      capability("communicationOperations", "concerns", "messages"),
+      capability("communicationOperations", "support", "handshake"),
     ],
   },
   {
@@ -400,10 +447,10 @@ export const featureGroups = [
         icon: "pen-line",
       },
       {
-        id: "arabic-english",
-        titleKey: "groups.voiceInput.capabilities.arabicEnglish.title",
+        id: "arabic-dictation",
+        titleKey: "groups.voiceInput.capabilities.recognition.title",
         descriptionKey:
-          "groups.voiceInput.capabilities.arabicEnglish.description",
+          "groups.voiceInput.capabilities.recognition.description",
         icon: "messages",
       },
       {
@@ -475,6 +522,8 @@ export const featureGroups = [
     descriptionKey: "groups.library.description",
     icon: "library",
     screenshotKey: "library",
+    secondaryScreenshotKey: "digitalLibrary",
+    secondaryScreenshotAltKey: "groups.library.digitalAlt",
     screenshotAltKey: "groups.library.screenshotAlt",
     capabilities: [
       {
@@ -509,6 +558,9 @@ export const featureGroups = [
           "groups.library.capabilities.selfLearning.description",
         icon: "graduation-cap",
       },
+      capability("library", "circulation", "book-user"),
+      capability("library", "inventory", "clipboard-list"),
+      capability("library", "fines", "receipt"),
     ],
   },
   {
@@ -556,9 +608,16 @@ export const featureGroups = [
           "groups.portalsAdmin.capabilities.search.description",
         icon: "file-text",
       },
+      capability("portalsAdmin", "audit", "eye"),
     ],
   },
 ] as const satisfies readonly FeatureGroup[];
+
+export type FeatureAnchor = (typeof featureGroups)[number]["anchor"];
+
+export const featureLabels = new Map(
+  featureGroups.map(({ anchor, shortKey }) => [anchor, shortKey]),
+);
 
 /**
  * Conceptual connection across school operations — not an automated pipeline claim.

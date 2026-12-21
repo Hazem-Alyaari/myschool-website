@@ -1,3 +1,4 @@
+import type { FeatureAnchor } from "@/data/features";
 import type { FaqCategory, FaqItem } from "@/types/faq";
 import { FAQ_CATEGORIES } from "@/types/faq";
 import { routes } from "@/config/navigation";
@@ -11,6 +12,16 @@ export const faqCategories: readonly FaqCategory[] = FAQ_CATEGORIES.map((id) => 
   id,
   labelKey: `categories.${id}`,
 }));
+
+function featureQuestion(id: string, anchor: FeatureAnchor): FaqItem {
+  return {
+    id,
+    category: "features",
+    questionKey: `items.${id}.question`,
+    answerKey: `items.${id}.answer`,
+    related: { type: "route", href: `${routes.features}#${anchor}`, labelKey: "related.features" },
+  };
+}
 
 export const faqItems = [
   {
@@ -68,6 +79,12 @@ export const faqItems = [
     questionKey: "items.demoNotProduction.question",
     answerKey: "items.demoNotProduction.answer",
   },
+  featureQuestion("levelGroups", "level-groups"),
+  featureQuestion("lessonPlanning", "teacher-tools"),
+  featureQuestion("studentDiary", "teacher-tools"),
+  featureQuestion("timetable", "academics"),
+  featureQuestion("gradePolicy", "attendance-assessment"),
+  featureQuestion("sync", "teacher-tools"),
   {
     id: "student-management",
     category: "features",

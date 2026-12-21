@@ -32,13 +32,13 @@ export function resolveArticleImageSrc(
   return withBasePath(image.src);
 }
 
-export function resolveArticleImageDimensions(image: ArticleImage): {
+export function resolveArticleImageDimensions(image: ArticleImage, locale: Locale): {
   width: number;
   height: number;
 } {
   if (isProductScreenshotKey(image.src)) {
-    const shot = productScreenshots[image.src];
-    return { width: shot.width, height: shot.height };
+    const [width, height] = productScreenshots[image.src][locale];
+    return { width, height };
   }
   return { width: 1200, height: 630 };
 }

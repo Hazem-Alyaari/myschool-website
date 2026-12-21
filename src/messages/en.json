@@ -73,12 +73,12 @@
     "academics": {
       "short": "Academics",
       "title": "Academic structure & teaching",
-      "description": "Years, stages, classes, schedules, homework, attendance, and exams."
+      "description": "Organize classes and course plans. Generate timetables, edit periods by hand and track syllabus progress."
     },
     "assessment": {
       "short": "Question banks & assessment",
       "title": "Rich question banks and smart assessment",
-      "description": "Grade entry is now very easy: monthly, term, and exam scores on one screen, plus question banks, committees, and certificates families see after they are published."
+      "description": "Enter monthly, term and exam scores in one grid, organize question banks and committees, and publish certificates for families."
     },
     "finance": {
       "short": "Finance",
@@ -99,6 +99,16 @@
       "short": "School services",
       "title": "Transport, library & voice input",
       "description": "School transportation, library and digital library, plus voice input inside forms."
+    },
+    "teacherTools": {
+      "short": "Teacher tools",
+      "title": "Lesson plans and student follow-up",
+      "description": "Plan from your weekly schedule, track homework and participation, and share published reviews with families."
+    },
+    "levelGroups": {
+      "short": "Level groups",
+      "title": "Level-based teaching groups",
+      "description": "When enabled, use placement results to group students across sections and coordinate lessons with the school timetable."
     }
   },
   "Workflow": {
@@ -139,11 +149,11 @@
     },
     "teachers": {
       "title": "Teachers",
-      "description": "Roster attendance, homework, exams, and grade entry for their classes, with drafts checked before saving."
+      "description": "Plan lessons, keep a student notebook and manage attendance, homework, exams and grades for assigned classes."
     },
     "supervisors": {
       "title": "Educational supervisors",
-      "description": "Daily evaluations, classroom visits, and teacher feedback."
+      "description": "Review plans, daily evaluations, classroom visits and feedback from students and families."
     },
     "accountants": {
       "title": "Accountants",
@@ -179,11 +189,11 @@
     "title": "Download the Binaa School app",
     "description": "Install the Android app directly from this website. It is an APK file, not a Google Play listing.",
     "descriptionDesktop": "Install the Binaa School desktop app directly from this website. The installer is for Windows.",
-    "descriptionWithDesktop": "Install Binaa School directly from this website: an Android APK for phones, and a Windows desktop installer.",
+    "descriptionWithDesktop": "Install the Android or Windows app and sign in online first. Download your class data to take attendance and save lesson drafts during a valid offline session.",
     "platforms": {
       "android": {
         "cta": "Download for Android",
-        "hint": "Direct APK install. Some saved screens work offline after they are opened online."
+        "hint": "Install the APK directly on an Android phone."
       },
       "mac": {
         "cta": "Download for Mac",
@@ -241,13 +251,13 @@
   },
   "Features": {
     "meta": {
-      "title": "Binaa School Features — Integrated School Management System",
-      "description": "Explore admissions, grade entry, attendance, published certificates, fees, accounting, HR, supervision, branches, and family portals in one school management platform."
+      "title": "Binaa School features for school management and teaching",
+      "description": "Explore level-based groups, lesson plans and the student follow-up notebook alongside timetables, attendance, grades, fees and family portals."
     },
     "hero": {
       "eyebrow": "Features",
       "title": "Everything you need to run your school in one system",
-      "description": "Binaa School brings grade entry, attendance, fees, and family portals together with school administration — and each role sees only what their permissions allow.",
+      "description": "Organize timetables and teaching groups, review lesson plans and track attendance, grades and fees. Each person sees tools for their role and permissions.",
       "primaryCta": "Try Binaa School Free",
       "secondaryCta": "Back to homepage"
     },
@@ -280,7 +290,7 @@
           },
           "guardianPortal": {
             "title": "Guardian portal",
-            "description": "Follow published results, attendance, and relevant fees, and send an absence excuse when attendance is enabled."
+            "description": "Check each child’s timetable, published results, attendance and fees. Submit homework with files when permitted and send absence excuses when attendance is enabled."
           }
         }
       },
@@ -288,7 +298,6 @@
         "short": "Academics",
         "title": "Academic structure & teaching",
         "description": "Configure years, stages, classes, curriculum, and schedules — with day-to-day teaching tools.",
-        "screenshotAlt": "Binaa School weekly schedule interface",
         "capabilities": {
           "structure": {
             "title": "Academic structure",
@@ -299,12 +308,12 @@
             "description": "Subjects, course plans, and related materials."
           },
           "schedule": {
-            "title": "Weekly schedule",
-            "description": "Organize periods and class timetables."
+            "title": "Timetable generation and editing",
+            "description": "Generate the weekly timetable from course plans or edit periods by hand. Check availability and conflicts before saving, then print the schedule."
           },
           "homework": {
-            "title": "Homework",
-            "description": "Create and follow homework across relevant roles."
+            "title": "Homework and submissions",
+            "description": "Assign homework, track submissions and review student work by subject."
           },
           "midYear": {
             "title": "Start during the year",
@@ -313,20 +322,28 @@
           "teacherWorkspace": {
             "title": "Teacher workspace",
             "description": "Class tools, roster attendance, and grade entry for the classes a teacher is assigned."
+          },
+          "curriculum-progress": {
+            "title": "Syllabus progress",
+            "description": "Record completed lessons and compare remaining work with periods available before the deadline."
+          },
+          "term-transition": {
+            "title": "Term and year transitions",
+            "description": "Close a term and start the next with the option to copy timetables or assignments. Preview year-end closing before confirming."
           }
         }
       },
       "attendanceAssessment": {
         "short": "Attendance & exams",
         "title": "Rich question banks and smart assessment",
-        "description": "Grade entry is now very easy. Monthly grades, term grades, and exam results share one clear screen, then exams are built from question banks and certificates are published when results are ready. Subject groups can show a parent subject together with its child subjects on reports.",
+        "description": "Track attendance, prepare exams from question banks and publish results when they’re ready. Reports can show a parent subject with its component subjects.",
         "gradesAlt": "Binaa School monthly grades screen, entering scores from the class grid",
         "screenshotAlt": "Binaa School question banks interface",
         "seatNumbersAlt": "Binaa School exam seating number cards and committees",
         "capabilities": {
           "attendance": {
-            "title": "Student attendance",
-            "description": "Record attendance from the class roster. When attendance is enabled, a linked guardian can request an excuse for an absence or a late mark, and staff with permission can approve or reject it."
+            "title": "Daily and period attendance",
+            "description": "Take daily or period attendance from the class roster. When enabled, guardians can submit absence or late excuses for staff to approve or decline."
           },
           "questionBanks": {
             "title": "Question banks",
@@ -349,7 +366,7 @@
             "description": "Grade automatically where it fits, and review manually when a person still needs to decide."
           },
           "gradeEntry": {
-            "title": "Grade entry is now very easy",
+            "title": "One grid for grade entry",
             "description": "Monthly, term, and exam scores sit in one clear class grid. Arabic and English digits are checked before saving, and staff can move with the keyboard, paste a preview, or use a template while a draft keeps unfinished work."
           },
           "committees": {
@@ -362,7 +379,23 @@
           },
           "analytics": {
             "title": "Question analytics",
-            "description": "Review question performance to understand strengths and gaps in assessment."
+            "description": "Review question performance, compare subjects and identify students who missed an exam or need extra support."
+          },
+          "grade-policies": {
+            "title": "Grading policies",
+            "description": "Set grade components, the pass mark and how to handle missing scores. Preview the policy before applying it."
+          },
+          "attendance-reports": {
+            "title": "Attendance reports",
+            "description": "Review absences and late arrivals, identify students below the attendance threshold and find gaps in recording."
+          },
+          "second-round": {
+            "title": "Second-round exams",
+            "description": "Review cases, record results and print the class list for second-round exams."
+          },
+          "transcripts": {
+            "title": "Transcripts",
+            "description": "Preview, finalize and publish a transcript. Verify the document or download a PDF."
           }
         }
       },
@@ -373,8 +406,8 @@
         "screenshotAlt": "Binaa School accounting interface",
         "capabilities": {
           "fees": {
-            "title": "Fees & discounts",
-            "description": "Configure class fees and student discounts."
+            "title": "Fees and installments",
+            "description": "Set class fees and student discounts, then track installment dates and outstanding balances."
           },
           "collections": {
             "title": "Receipt vouchers",
@@ -391,6 +424,18 @@
           "payroll": {
             "title": "Payroll",
             "description": "Run payroll and share payslips with staff."
+          },
+          "payment-requests": {
+            "title": "Family payment requests",
+            "description": "Guardians submit a request with supporting files for the school to approve or reject."
+          },
+          "suppliers": {
+            "title": "Suppliers and expenses",
+            "description": "With full accounting, record expenses and supplier bills, then review statements and aging reports."
+          },
+          "adjustments": {
+            "title": "Student account adjustments",
+            "description": "Review invoices and receipt allocations, then track credit notes and refunds where enabled."
           }
         }
       },
@@ -413,12 +458,16 @@
             "description": "Leave calendar and work requests."
           },
           "recruitment": {
-            "title": "Recruitment",
-            "description": "Publish jobs and receive applications."
+            "title": "From vacancy to hire",
+            "description": "Publish openings, receive applications, schedule interviews and record evaluations. Convert an accepted application into a staff record."
           },
           "selfService": {
-            "title": "Self-service",
-            "description": "Attendance, leave, and payroll in the teacher space."
+            "title": "Employee self-service",
+            "description": "Review attendance, leave and administrative requests. Download available payslips and official documents as PDFs."
+          },
+          "staff-requests": {
+            "title": "Staff requests",
+            "description": "Staff track requests and attachments. Managers review pending requests and approve or decline them."
           }
         }
       },
@@ -437,12 +486,20 @@
             "description": "Document and track supervisor visits."
           },
           "feedback": {
-            "title": "Teacher feedback",
-            "description": "Feedback cycles linked to supervision."
+            "title": "Student and family feedback",
+            "description": "Open feedback cycles for students and guardians and review summaries of their responses about teaching."
           },
           "teacherView": {
             "title": "Teacher view",
             "description": "Teachers can review their evaluations and visits."
+          },
+          "plan-review": {
+            "title": "Lesson plan review",
+            "description": "Find lessons with missing plans and leave comments. With formal review enabled, approve submitted plans or request changes."
+          },
+          "evaluation-templates": {
+            "title": "Daily evaluation templates",
+            "description": "Define criteria and activate a template. Lock the day’s evaluations after review."
           }
         }
       },
@@ -462,22 +519,34 @@
           },
           "documents": {
             "title": "Official documents",
-            "description": "Issue and follow official school documents."
+            "description": "Customize templates and preview documents before issuing them. Verify a document by code or reissue it when needed."
           },
           "behavior": {
-            "title": "Behavior & discipline",
-            "description": "Record and follow behavior notes."
+            "title": "Behavior follow-up",
+            "description": "Record a case, assign an action and follow it through closure. Notify the guardian and track acknowledgment."
           },
           "activities": {
             "title": "Activities & meetings",
             "description": "Activities, achievements, and organizational meetings."
+          },
+          "announcements": {
+            "title": "School announcements",
+            "description": "Publish news with media, then withdraw or archive an announcement when it’s out of date."
+          },
+          "concerns": {
+            "title": "Complaints and suggestions",
+            "description": "Organize complaints and suggestions by category and review each submission separately."
+          },
+          "support": {
+            "title": "Support requests",
+            "description": "Open a school support request and follow replies in one place until closure."
           }
         }
       },
       "voiceInput": {
         "short": "Voice input",
         "title": "Voice input inside forms",
-        "description": "Fill fields by speaking instead of typing — listen, review the text, then insert it into the form in one tap.",
+        "description": "Dictate in Arabic on supported devices. Review the text before adding it to a form.",
         "screenshotAlt": "Binaa School voice input interface",
         "capabilities": {
           "dictation": {
@@ -486,11 +555,11 @@
           },
           "forms": {
             "title": "Inside forms",
-            "description": "A microphone on input fields speeds up everyday data entry."
+            "description": "Select a supported text field to display the microphone button."
           },
-          "arabicEnglish": {
-            "title": "Arabic & English",
-            "description": "Dictation works in Arabic and English based on the interface language."
+          "recognition": {
+            "title": "Arabic speech recognition",
+            "description": "Requires microphone access and support for Arabic recognition on your device or browser."
           },
           "insertReview": {
             "title": "Review then insert",
@@ -517,8 +586,8 @@
             "description": "Link students to pickup and drop-off routes."
           },
           "trips": {
-            "title": "Daily trips",
-            "description": "Follow today’s trips, delays, and live tracking."
+            "title": "Trips and boarding",
+            "description": "Follow delays, boarding and drop-off. Bus locations appear when tracking is enabled and location data is available."
           },
           "incidents": {
             "title": "Incidents",
@@ -534,7 +603,7 @@
         "short": "Library",
         "title": "Library & digital library",
         "description": "Manage books and digital resources with student access — from cataloging to self-learning.",
-        "screenshotAlt": "Binaa School digital library interface",
+        "screenshotAlt": "School library catalog and lending overview",
         "capabilities": {
           "books": {
             "title": "Textbooks",
@@ -555,8 +624,21 @@
           "selfLearning": {
             "title": "Self-learning",
             "description": "Enrichment resources that support learning beyond class."
+          },
+          "circulation": {
+            "title": "Loans and reservations",
+            "description": "In the physical library, scan a copy to lend it and track renewals, returns and reservations."
+          },
+          "inventory": {
+            "title": "Library inventory",
+            "description": "Start a stocktake, scan copies and export library reports."
+          },
+          "fines": {
+            "title": "Library fines",
+            "description": "Record a fine and track payment or a waiver with the appropriate permission."
           }
-        }
+        },
+        "digitalAlt": "Digital resources and worksheets in Binaa School"
       },
       "portalsAdmin": {
         "short": "Admin & access",
@@ -577,12 +659,62 @@
             "description": "Add and update campuses, set a main branch, and choose whether a staff member works in every branch or only selected ones."
           },
           "settings": {
-            "title": "School settings",
-            "description": "Set academic years, terms, and policies for grades, attendance, and homework, and choose which optional areas stay on."
+            "title": "School branding and policies",
+            "description": "Customize school branding, academic years, terms and policies for grading, attendance and homework. Choose which optional modules to enable."
           },
           "search": {
             "title": "Search and long lists",
             "description": "Find students, guardians, employees, receipts, and supplier invoices. Long lists of students, exam seating, and certificates move page by page."
+          },
+          "audit": {
+            "title": "Activity log",
+            "description": "Search recorded activity and review changes within your access scope."
+          }
+        }
+      },
+      "teacherTools": {
+        "short": "Teacher tools",
+        "title": "From lesson plans to individual follow-up",
+        "description": "Start with your weekly timetable and record what you covered. Check each student’s work to decide what to revisit next time.",
+        "capabilities": {
+          "lesson-planning": {
+            "title": "Electronic lesson planning",
+            "description": "Choose a lesson from your weekly timetable. Set objectives, activities and assessments, then reuse a plan or carry unfinished work into a later lesson."
+          },
+          "student-diary": {
+            "title": "Student follow-up notebook",
+            "description": "Record what you taught, set homework and a due date, and check each student’s previous work alongside attendance and daily notes."
+          },
+          "diary-reviews": {
+            "title": "Weekly and monthly reviews",
+            "description": "Rate participation, homework and behavior by subject. Once you publish, guardians can comment, acknowledge the review and download a PDF."
+          },
+          "offline": {
+            "title": "Offline teacher tools",
+            "description": "Download lesson data in advance on Android or Windows. With a valid offline session, mark attendance and save lesson drafts, then check sync status when you reconnect."
+          }
+        }
+      },
+      "levelGroups": {
+        "short": "Level groups",
+        "title": "Level-based teaching groups",
+        "description": "When enabled, bring students from different sections in the same branch together for a subject at their level. Each student keeps their regular class placement.",
+        "capabilities": {
+          "placement": {
+            "title": "Placement by subject",
+            "description": "Define levels and score ranges for a subject. Review the recommendation based on each student’s placement score before assigning a group."
+          },
+          "membership": {
+            "title": "Group membership",
+            "description": "Assign a teacher and set group capacity. Move a student as their needs change and keep a dated membership history."
+          },
+          "group-schedule": {
+            "title": "Group lessons and the weekly timetable",
+            "description": "Schedule an extra or replacement period. The system checks student, teacher and room conflicts. Automatic scheduling accounts for teachers’ group commitments."
+          },
+          "group-lessons": {
+            "title": "Group lesson records",
+            "description": "Plan a lesson, record attendance, set homework and track learning results. Review the program report while keeping group scores separate from official grades."
           }
         }
       }
@@ -639,7 +771,7 @@
   "Solutions": {
     "meta": {
       "title": "Binaa School Solutions — Built for Every School Role",
-      "description": "See how administrators, teachers, supervisors, finance, HR, students, and parents use Binaa School — including published results, branch access, and grade entry."
+      "description": "See how school leaders, teachers, supervisors, finance and HR staff, students and families work together from lesson planning to published results."
     },
     "hero": {
       "eyebrow": "Solutions",
@@ -665,7 +797,7 @@
           },
           "visibility": {
             "title": "Cross-department visibility",
-            "description": "Organized access to students, academics, finance, and HR."
+            "description": "Owners can review branch finances. Principals can check teacher schedules, level groups and student records within their permissions."
           },
           "permissions": {
             "title": "Permission control",
@@ -681,12 +813,12 @@
         "short": "Teachers",
         "title": "A teaching workspace for daily classroom work",
         "problem": "Teachers need attendance, homework, exams, grades, and class follow-up without jumping between disconnected tools.",
-        "approach": "Teachers work with their classes, schedules, homework, roster attendance, and the shared grade workspace for monthly, term, and exam results — plus HR self-service when they are allowed.",
-        "screenshotAlt": "Monthly grades screen, where entering scores is now very easy",
+        "approach": "Start from your timetable to plan assigned classes and groups. Record what you covered and check the student notebook before setting tomorrow’s homework.",
+        "screenshotAlt": "Monthly class grade grid in Binaa School",
         "highlights": {
           "classroom": {
             "title": "Classroom tools",
-            "description": "Students, schedules, and homework in the teacher space."
+            "description": "Plan lessons and track homework and participation. Save a draft offline for a lesson already downloaded in the app."
           },
           "attendance": {
             "title": "Class attendance",
@@ -694,7 +826,7 @@
           },
           "grades": {
             "title": "Exams & grades",
-            "description": "Grade entry is now very easy, in one grid for monthly, term, and exam scores, with digits checked before saving."
+            "description": "Enter monthly, term and exam scores in one grid that checks values before saving."
           },
           "selfService": {
             "title": "Self-service",
@@ -706,7 +838,7 @@
         "short": "Supervision",
         "title": "A clear supervision path from visit to follow-up",
         "problem": "Educational supervisors need a structured way to document evaluations, classroom visits, and teacher feedback.",
-        "approach": "Binaa School supports daily evaluations, classroom visits, and feedback cycles — and teachers can review what relates to them in the supervision flow.",
+        "approach": "Identify missing plans and comment on teachers’ work. When formal review is enabled, approve plans or request changes and follow up during classroom visits.",
         "screenshotAlt": "Binaa School educational supervision interface",
         "highlights": {
           "evaluations": {
@@ -740,7 +872,7 @@
           },
           "collections": {
             "title": "Collections & receipts",
-            "description": "Record collections and follow fee activity."
+            "description": "Record receipts and review payment requests and attachments from guardians when authorized."
           },
           "accounting": {
             "title": "Advanced accounting",
@@ -773,7 +905,7 @@
           },
           "recruitment": {
             "title": "Recruitment",
-            "description": "Publish jobs and receive applications."
+            "description": "Follow candidates from application to interview and evaluation, then create a staff record after acceptance."
           }
         }
       },
@@ -786,11 +918,11 @@
         "highlights": {
           "schedule": {
             "title": "Schedule",
-            "description": "View the student timetable."
+            "description": "Check your timetable and view your level group details when the school enables groups."
           },
           "homework": {
             "title": "Homework",
-            "description": "Follow assigned homework."
+            "description": "Review published lesson notes in your notebook and keep up with assigned homework."
           },
           "grades": {
             "title": "Grades & results",
@@ -811,7 +943,7 @@
         "highlights": {
           "followUp": {
             "title": "Academic follow-up",
-            "description": "Follow published results and certificates for each child."
+            "description": "See published results and certificates for each child, comment on notebook reviews and acknowledge them."
           },
           "attendance": {
             "title": "Attendance",
@@ -819,7 +951,7 @@
           },
           "finance": {
             "title": "Financial information",
-            "description": "Follow student-related financial details when available."
+            "description": "Check available balances and submit payment requests with attachments when enabled."
           },
           "communication": {
             "title": "Communication",
@@ -970,8 +1102,8 @@
     "what": {
       "eyebrow": "What it is",
       "title": "One platform for connected school operations",
-      "description": "Binaa School is a multi-tenant school management platform that brings academic, administrative, financial, HR, supervision, and portal experiences into one system.",
-      "detail": "Schools use it to organize day-to-day work — from admissions and student records to attendance, fees, employee processes, and family communication — with clear access for each role.",
+      "description": "Binaa School brings administration, finance and HR together with teaching tools, academic supervision and portals for students and families.",
+      "detail": "Staff organize admissions and schedules, teachers prepare lessons and follow student progress, and families see the reviews and results the school publishes.",
       "screenshotAlt": "Binaa School daily operations dashboard"
     },
     "why": {
@@ -1080,7 +1212,7 @@
   "Faq": {
     "meta": {
       "title": "Binaa School FAQ — Demo, Features & Permissions",
-      "description": "Answers about the public demo, grade entry, starting during the year, published results, the Android app, permissions, and how to contact us."
+      "description": "Answers about the demo, level groups, planning lessons, student follow-up, timetables, grading, permissions and offline work on Android and Windows."
     },
     "hero": {
       "eyebrow": "FAQ",
@@ -1145,7 +1277,7 @@
       },
       "gradeEntry": {
         "question": "How do schools enter grades?",
-        "answer": "Grade entry is now very easy. Monthly grades, term grades, and exam results appear in one class grid. Staff can type Arabic or English digits, and a score is checked before it is saved. Keyboard movement, a paste preview, templates, and drafts help finish a class without losing work in progress."
+        "answer": "Monthly grades, term grades, and exam results appear in one class grid. Staff can type Arabic or English digits, and a score is checked before it is saved. Keyboard movement, a paste preview, templates, and drafts help finish a class without losing work in progress."
       },
       "publishedResults": {
         "question": "What results can students and parents see?",
@@ -1156,8 +1288,8 @@
         "answer": "Yes. The mid-year start can load students who are already registered and link them instead of creating a second record. Staff then use templates for prior-term grade summaries, attendance totals, and opening balances. Daily attendance from before the start date is stored as totals, not rebuilt day by day."
       },
       "mobileOffline": {
-        "question": "Is there a mobile app, and does it work offline?",
-        "answer": "An Android app can be installed directly from this website as an APK. There is no Google Play listing. After a screen has been opened online, some saved work can be used without a connection: grade sheets that were downloaded, attendance for a selection already on the device, timetables, and the school dashboard. Other work still needs the internet. Offline edits are kept on the device and sent after you reconnect and the session is still valid. The whole system does not work offline."
+        "question": "What works offline on Android and Windows?",
+        "answer": "Sign in online and download the data first. During a valid offline session you can take attendance, edit downloaded grade sheets, draft available lessons and create supported homework and behavior records. Saved timetables and dashboards are also available. Use the browser online."
       },
       "exams": {
         "question": "Does Binaa School support exams and question banks?",
@@ -1246,6 +1378,30 @@
       "howStartFirstYear": {
         "question": "How do we start the free first year?",
         "answer": "Contact us through the Contact page with basic information about your school so we can begin the adoption and setup discussion."
+      },
+      "levelGroups": {
+        "question": "Can a level group include students from different sections?",
+        "answer": "Yes, when the school enables level-based teaching. Staff choose participating sections within a branch and review placement results. Students retain their original sections. Group scores do not feed into official grades."
+      },
+      "lessonPlanning": {
+        "question": "Can I reuse an earlier lesson plan?",
+        "answer": "Teachers can copy a plan to an eligible period or carry unfinished work forward. Plans cover objectives, stages, activities, resources, assessment and homework. Supervisors can request changes when formal review is enabled."
+      },
+      "studentDiary": {
+        "question": "What can guardians see in the student notebook?",
+        "answer": "Linked guardians can see published lessons, homework and weekly or monthly reviews. They can comment, acknowledge a review and download a PDF. Drafts stay with staff."
+      },
+      "timetable": {
+        "question": "How does automatic scheduling handle teacher availability?",
+        "answer": "When generating a timetable from course plans, the system accounts for regular and group lessons. The editor shows commitments for conflict checks before saving. Edit level-group periods from the group itself."
+      },
+      "gradePolicy": {
+        "question": "Can schools customize grading policies?",
+        "answer": "Yes. Authorized staff can set grade components, the passing percentage and rules for missing marks, then preview the policy."
+      },
+      "sync": {
+        "question": "How do I check that offline changes have synced?",
+        "answer": "Keep the app running with a valid session so it can try to send changes when you reconnect. Open sync settings to check pending items or sync manually. You may need to sign in again or review a conflict."
       }
     },
     "cta": {

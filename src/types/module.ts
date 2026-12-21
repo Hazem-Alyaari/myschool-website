@@ -5,6 +5,8 @@ export type ModuleIconId =
   | "wallet"
   | "briefcase"
   | "messages"
+  | "pen-line"
+  | "users"
   | "bus";
 
 export type ModuleItem = {

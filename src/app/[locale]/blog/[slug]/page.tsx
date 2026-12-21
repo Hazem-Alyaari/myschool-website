@@ -220,8 +220,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 <Image
                   src={resolveArticleImageSrc(article.image, article.locale)}
                   alt={article.image.alt}
-                  width={resolveArticleImageDimensions(article.image).width}
-                  height={resolveArticleImageDimensions(article.image).height}
+                  {...resolveArticleImageDimensions(article.image, article.locale)}
                   className="w-full object-cover object-top"
                   sizes="(max-width: 896px) 100vw, 832px"
                   priority

@@ -47,6 +47,8 @@ const moduleIcons = {
   briefcase: Briefcase,
   messages: MessagesSquare,
   bus: Bus,
+  "pen-line": PenLine,
+  users: Users,
 } as const satisfies Record<ModuleIconId, LucideIcon>;
 
 const userIcons = {

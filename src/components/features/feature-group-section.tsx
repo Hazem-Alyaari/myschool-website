@@ -17,6 +17,7 @@ export async function FeatureGroupSection({
   index,
 }: FeatureGroupSectionProps) {
   const t = await getTranslations("Features");
+  const hasVisual = group.screenshotKey && group.screenshotAltKey;
   const visualFirst = index % 2 === 1;
 
   return (
@@ -28,9 +29,13 @@ export async function FeatureGroupSection({
         index % 2 === 1 && "section-muted border-y border-border",
       )}
     >
-      <div className="mx-auto grid max-w-[var(--container-max)] gap-10 px-[var(--container-padding)] lg:grid-cols-2 lg:items-center lg:gap-14">
+      <div className={cn(
+        "mx-auto grid max-w-[var(--container-max)] gap-10 px-[var(--container-padding)] lg:items-center lg:gap-14",
+        hasVisual && "lg:grid-cols-2",
+      )}>
         <Reveal
-          className={cn("space-y-6", visualFirst && "lg:order-2")}
+          className={cn("space-y-6", hasVisual && visualFirst && "lg:order-2")}
+          amount={0.05}
           delay={0.02}
         >
           <div className="space-y-3">
@@ -52,11 +57,12 @@ export async function FeatureGroupSection({
             </p>
           </div>
 
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className={cn("grid gap-3 sm:grid-cols-2", !hasVisual && "lg:grid-cols-4")}>
             {group.capabilities.map((capability) => (
               <li
                 key={capability.id}
-                className="rounded-[var(--radius-lg)] border border-border/80 bg-surface/80 p-3.5 transition-[border-color,box-shadow] duration-200 hover:border-primary/25 hover:shadow-[var(--shadow-sm)]"
+                id={capability.id}
+                className="scroll-mt-40 rounded-[var(--radius-lg)] border border-border/80 bg-surface/80 p-3.5 transition-[border-color,box-shadow] duration-200 hover:border-primary/25 hover:shadow-[var(--shadow-sm)]"
               >
                 <div className="flex items-start gap-3">
                   <span className="mt-0.5 inline-flex size-8 shrink-0 items-center justify-center rounded-[var(--radius)] bg-accent text-accent-foreground">
@@ -79,23 +85,25 @@ export async function FeatureGroupSection({
           </ul>
         </Reveal>
 
-        <Reveal
-          className={cn("space-y-4", visualFirst && "lg:order-1")}
-          delay={0.08}
-        >
-          <FeatureVisual
-            screenshotKey={group.screenshotKey}
-            alt={t(group.screenshotAltKey)}
-            placeholderLabel={t("screenshotPlaceholder")}
-          />
-          {group.secondaryScreenshotKey && group.secondaryScreenshotAltKey ? (
+        {group.screenshotKey && group.screenshotAltKey && (
+          <Reveal
+            className={cn("space-y-4", visualFirst && "lg:order-1")}
+            delay={0.08}
+          >
             <FeatureVisual
-              screenshotKey={group.secondaryScreenshotKey}
-              alt={t(group.secondaryScreenshotAltKey)}
+              screenshotKey={group.screenshotKey}
+              alt={t(group.screenshotAltKey)}
               placeholderLabel={t("screenshotPlaceholder")}
             />
-          ) : null}
-        </Reveal>
+            {group.secondaryScreenshotKey && group.secondaryScreenshotAltKey ? (
+              <FeatureVisual
+                screenshotKey={group.secondaryScreenshotKey}
+                alt={t(group.secondaryScreenshotAltKey)}
+                placeholderLabel={t("screenshotPlaceholder")}
+              />
+            ) : null}
+          </Reveal>
+        )}
       </div>
     </section>
   );

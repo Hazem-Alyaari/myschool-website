@@ -1,3 +1,4 @@
+import type { FeatureAnchor } from "@/data/features";
 import type { FeatureIconId, FeatureScreenshotKey } from "@/types/feature";
 
 export type SolutionHighlight = {
@@ -19,6 +20,6 @@ export type SolutionAudience = {
   screenshotKey: FeatureScreenshotKey;
   screenshotAltKey: string;
   /** Feature group anchors for internal linking to /features#… */
-  relatedFeatureAnchors: readonly string[];
+  relatedFeatureAnchors: readonly FeatureAnchor[];
   highlights: readonly SolutionHighlight[];
 };

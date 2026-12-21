@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 export type JumpNavItem = {
@@ -14,12 +14,30 @@ type JumpNavProps = {
   ariaLabel: string;
 };
 
+function revealLink(link: Element | null) {
+  const strip = link?.closest("ul");
+  if (!strip || !link) return;
+  const bounds = strip.getBoundingClientRect();
+  const item = link.getBoundingClientRect();
+  if (item.left < bounds.left + 3 || item.right > bounds.right - 3) {
+    strip.scrollBy({ left: item.left - bounds.left + (item.width - bounds.width) / 2 });
+  }
+}
+
 /**
  * Sticky same-page jump navigation with IntersectionObserver active state.
  * Content remains fully visible without JavaScript.
  */
 export function JumpNav({ items, labels, ariaLabel }: JumpNavProps) {
+  const list = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState<string>(items[0]?.anchor ?? "");
+
+  useEffect(() => {
+    const strip = list.current;
+    if (strip && !strip.matches(":focus-within")) {
+      revealLink(strip.querySelector('[aria-current="location"]'));
+    }
+  }, [active]);
 
   useEffect(() => {
     const sections = items
@@ -30,29 +48,25 @@ export function JumpNav({ items, labels, ariaLabel }: JumpNavProps) {
       return;
     }
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort(
-            (a, b) => (b.intersectionRatio ?? 0) - (a.intersectionRatio ?? 0),
-          );
-        const top = visible[0]?.target.id;
-        if (top) {
-          setActive(top);
-        }
-      },
-      {
-        rootMargin: "-20% 0px -55% 0px",
-        threshold: [0.1, 0.25, 0.5],
-      },
-    );
-
-    for (const section of sections) {
-      observer.observe(section);
+    // Observe a narrow band below the sticky header, even on wide, short screens.
+    let observer: IntersectionObserver;
+    function observe() {
+      observer?.disconnect();
+      observer = new IntersectionObserver(
+        (entries) => {
+          const section = entries.find((entry) => entry.isIntersecting);
+          if (section) setActive(section.target.id);
+        },
+        { rootMargin: `-155px 0px -${Math.max(0, window.innerHeight - 175)}px 0px` },
+      );
+      sections.forEach((section) => observer.observe(section));
     }
-
-    return () => observer.disconnect();
+    observe();
+    window.addEventListener("resize", observe);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", observe);
+    };
   }, [items]);
 
   return (
@@ -61,13 +75,15 @@ export function JumpNav({ items, labels, ariaLabel }: JumpNavProps) {
       className="sticky top-[var(--header-height)] z-40 border-b border-border/80 bg-background/90 backdrop-blur-md"
     >
       <div className="mx-auto max-w-[var(--container-max)] px-[var(--container-padding)]">
-        <ul className="flex gap-2 overflow-x-auto py-3 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <ul ref={list} className="flex gap-2 overflow-x-auto overscroll-x-contain px-1 py-2 [scrollbar-width:thin] [scrollbar-color:var(--primary)_transparent]">
           {items.map((item) => {
             const isActive = active === item.anchor;
             return (
               <li key={item.id} className="shrink-0">
                 <a
                   href={`#${item.anchor}`}
+                  onFocus={(event) => revealLink(event.currentTarget)}
+                  aria-current={isActive ? "location" : undefined}
                   className={cn(
                     "inline-flex rounded-full border px-3.5 py-1.5 text-sm whitespace-nowrap transition-colors duration-200",
                     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",

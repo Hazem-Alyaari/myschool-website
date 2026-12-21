@@ -1,3 +1,4 @@
+import { siteConfig } from "@/config/site";
 import type { MetadataRoute } from "next";
 import { buildLocalePath, getSiteUrl } from "@/config/seo";
 import { routing } from "@/i18n/routing";
@@ -14,7 +15,7 @@ const staticPaths = [
   "/contact",
   "/blog",
   "/faq",
-  "/demo",
+  ...(siteConfig.demoUrl ? ["/demo"] : []),
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
